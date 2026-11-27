@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kristy Chan Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE personal page for a data scientist who loves Formula 1: confident, precise, a little fast
+   IDEA a race timing tower and pit-wall screen: projects are the running order, each with its sector
+   PICTURE the timing tower itself, full width under the name, every project a live row you can jump to
+   COLOUR white ground, near-black ink, timing-black panel, one racing red accent, steel for quiet surfaces
+   TYPE Titillium Web (motorsport lettering) for display + Inter for text
+   LAYOUT laptop: name and intro across the top, tower full width, then project cards in two columns; phone: one column, tower rows compress */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#111316,#eef0f2);--soft:light-dark(#4b525a,#a9b0b8);--steel:light-dark(#eceff2,#1c2025);--line:light-dark(#d5dbe0,#2c3238);--tower:light-dark(#111316,#07080a);--red:#e8251a;--redink:light-dark(#c41b11,#ff5a4f)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+h1,h2,h3{font-family:"Titillium Web",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,7vw,76px);font-weight:900}
+h2{font-size:clamp(30px,4vw,44px);font-weight:700;margin-bottom:24px}
+h3{font-size:24px;font-weight:700}
+p{margin:0 0 12px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
+nav .mark{font:900 20px "Titillium Web",sans-serif;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:8px}
+nav .mark i{width:12px;height:22px;background:var(--red);transform:skewX(-16deg);display:inline-block}
+nav a.l{text-decoration:none;font-weight:500;font-size:15px;color:var(--soft);padding:8px 0}
+nav a.l:hover,nav a.l:focus-visible{color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end;padding-bottom:28px}
+.hero .lede{font-size:18px;color:var(--soft);max-width:60ch;margin-top:18px}
+.hero .lede b{color:var(--ink);font-weight:600}
+.facts{display:grid;gap:10px;font-size:15px}
+.facts div{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.facts span:first-child{color:var(--soft)}
+.facts span:last-child{font-weight:600;text-align:right}
+.tower{background:var(--tower);color:#f3f4f6;border-radius:6px;overflow:hidden;box-shadow:0 1px 0 var(--line)}
+.thead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-bottom:1px solid #2a2f35}
+.thead strong{font:700 18px "Titillium Web",sans-serif;display:flex;align-items:center;gap:10px}
+.thead strong i{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(232,37,26,.25)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:600 14px Inter,sans-serif;color:#c9ced4;background:#1d2126;border:1px solid #333a41;border-radius:999px;padding:0 14px;min-height:36px;cursor:pointer}
+.chip:hover{color:#fff;border-color:#59616a}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.chip:focus-visible,.row:focus-visible,.btn:focus-visible{outline:3px solid #ffb4ae;outline-offset:2px}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1.1fr) auto;align-items:center;gap:14px;padding:12px 18px;border-bottom:1px solid #22272c;text-decoration:none;color:inherit;transition:background .15s}
+.row:last-child{border-bottom:0}
+.row:hover{background:#1a1e23}
+.row .pos{font:900 26px "Titillium Web",sans-serif;color:#7b838c;text-align:center;font-variant-numeric:tabular-nums}
+.row:first-child .pos{color:#fff}
+.row .name{font:700 19px/1.2 "Titillium Web",sans-serif}
+.row .what{display:block;font:400 14px/1.4 Inter,sans-serif;color:#a6adb5;margin-top:2px}
+.row .stack{font-size:14px;color:#c9ced4}
+.row .when{display:flex;align-items:center;gap:10px;font-size:14px;color:#c9ced4;white-space:nowrap}
+.tag{display:inline-block;font:700 12px/1 Inter,sans-serif;padding:6px 8px;border-radius:3px;border-left:4px solid;white-space:nowrap}
+.t-llm{border-color:#e8251a;background:#3a1311}
+.t-ml{border-color:#ff9f1c;background:#3a2810}
+.t-data{border-color:#00b2ff;background:#0d2a3a}
+.t-web{border-color:#2fd36a;background:#0f2e1b}
+.t-research{border-color:#c77dff;background:#2a1a3a}
+.live{color:#fff;background:var(--red);font:700 12px/1 Inter,sans-serif;padding:5px 7px;border-radius:3px}
+.row[hidden]{display:none}
+.empty{padding:20px 18px;color:#a6adb5}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{background:var(--steel);border:1px solid var(--line);border-radius:6px;padding:24px;display:flex;flex-direction:column;gap:12px;scroll-margin-top:80px}
+.card:target{outline:3px solid var(--red);outline-offset:2px}
+.card header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px}
+.card .meta{font-size:14px;color:var(--soft);white-space:nowrap}
+.card .sub{color:var(--soft);font-size:15px;margin:0}
+.card ul{margin:0;padding-left:20px;display:grid;gap:8px}
+.card li::marker{color:var(--red)}
+.card .key{display:flex;flex-wrap:wrap;gap:10px 24px;border-top:1px solid var(--line);padding-top:12px;margin-top:auto}
+.card .key div{display:grid}
+.card .key b{font:900 26px/1.1 "Titillium Web",sans-serif;white-space:nowrap}
+.card .key span{font-size:13px;color:var(--soft)}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pills span{font-size:13px;font-weight:500;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:3px 10px}
+.card.hide{display:none}
+.alt{background:var(--steel)}
+.alt .card{background:var(--bg)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px}
+.skills div{border-top:3px solid var(--ink);padding-top:12px}
+.skills h3{font-size:20px;margin-bottom:8px}
+.skills p{color:var(--soft)}
+footer{background:var(--tower);color:#f3f4f6}
+footer h2{color:#fff}
+footer p{color:#c9ced4;max-width:60ch}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:4px;border:1px solid #3a4149;text-decoration:none;font-weight:600;color:#fff}
+.btn.main{background:var(--red);border-color:var(--red)}
+.btn:hover{border-color:#8a929b}
+.btn.main:hover{background:#c41b11}
+.fine{font-size:13px;color:#8a929b;margin-top:28px}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:36px minmax(0,1fr) auto}.row .stack{display:none}}
+@media(max-width:720px){.grid,.two,.skills{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.row{grid-template-columns:30px minmax(0,1fr);gap:10px;padding:12px 14px}.row .pos{font-size:20px}.row .when{grid-column:2;flex-wrap:wrap}.thead{padding:12px 14px}nav a.l{font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.row{transition:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="mark" href="#top"><i></i>Kristy Chan</a>
+    <a class="l" href="#projects">Projects</a>
+    <a class="l" href="#research">Research</a>
+    <a class="l" href="#skills">Skills</a>
+    <a class="l" href="#contact">Contact</a>
+  </div>
+</nav>
+
+<main id="top">
+  <section class="band wrap">
+    <div class="hero">
+      <div>
+        <h1>Kristy Chan</h1>
+        <p class="lede"><b>Data Science student at San José State University</b> building machine learning models, LLM tools and data pipelines, from riboswitch RNA to Formula 1 race data.</p>
+      </div>
+      <div class="facts">
+        <div><span>Degree</span><span>B.S. Data Science, Business minor</span></div>
+        <div><span>Graduating</span><span>Dec 2027</span></div>
+        <div><span>GPA</span><span>3.78 · Dean's Scholar</span></div>
+        <div><span>Based in</span><span>San Jose, CA</span></div>
+        <div><span>Looking for</span><span>Summer 2027 internships</span></div>
+      </div>
+    </div>
+
+    <div class="tower" aria-label="Project running order">
+      <div class="thead">
+        <strong><i></i>Project running order</strong>
+        <div class="chips" role="group" aria-label="Filter projects">
+          <button class="chip" id="f-all" data-f="all" aria-pressed="true">All</button>
+          <button class="chip" id="f-llm" data-f="llm" aria-pressed="false">LLM &amp; AI</button>
+          <button class="chip" id="f-ml" data-f="ml" aria-pressed="false">Machine learning</button>
+          <button class="chip" id="f-data" data-f="data" aria-pressed="false">Data engineering</button>
+          <button class="chip" id="f-web" data-f="web" aria-pressed="false">Software &amp; web</button>
+          <button class="chip" id="f-research" data-f="research" aria-pressed="false">Research</button>
+        </div>
+      </div>
+      <div id="rows"></div>
+    </div>
+  </section>
+
+  <section class="band alt" id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <div class="grid" id="cards"></div>
+    </div>
+  </section>
+
+  <section class="band" id="research">
+    <div class="wrap">
+      <h2>Research and work</h2>
+      <div class="two">
+        <article class="card" id="p-riboswitch">
+          <header><h3>Undergraduate Research Assistant</h3><span class="meta">Oct 2024 – present</span></header>
+          <p class="sub">Bioinformatics &amp; machine learning · San José State University</p>
+          <ul>
+            <li>Analyzed CVB3 and MS2 RNA sequences with windowed 3-, 4- and 5-mer counts, finding greater positional variation in CVB3 and stronger class-associated motifs in complete riboswitch complexes.</li>
+            <li>Processed and validated data from 257,032 synthetic riboswitch constructs, combining k-mer features with ViennaRNA minimum free energy for machine learning analysis.</li>
+            <li>Co-authored a bioRxiv preprint with faculty and student researchers, contributing to analysis and manuscript preparation.</li>
+          </ul>
+          <div class="pills"><span>Python</span><span>Scikit-learn</span><span>PyTorch</span><span>ViennaRNA</span><span>k-mer analysis</span></div>
+          <div class="key">
+            <div><b>257,032</b><span>constructs processed</span></div>
+            <div><a href="https://doi.org/10.64898/2026.10.04.756577">Read the preprint</a><span>bioRxiv</span></div>
+          </div>
+        </article>
+        <article class="card" id="p-hedgehog">
+          <header><h3>AI Data Contributor, LLM evaluation</h3><span class="meta">Jun 2026 – present</span></header>
+          <p class="sub">Handshake AI, Project Hedgehog · Remote</p>
+          <ul>
+            <li>Evaluate large language model outputs against structured correctness and quality rubrics.</li>
+            <li>Document reasoning errors and recurring failure patterns to support systematic model evaluation and improvement.</li>
+          </ul>
+          <div class="pills"><span>LLM evaluation</span><span>Rubric design</span><span>Error analysis</span></div>
+          <div class="key">
+            <div><b>Also</b><span>Braven Fellow · Anthropic Academy: Claude 101, AI Fluency</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="skills">
+    <div class="wrap">
+      <h2>Toolkit</h2>
+      <div class="skills">
+        <div><h3>Languages</h3><p>Python, SQL, R, Java, JavaScript, Bash, HTML/CSS</p></div>
+        <div><h3>AI and machine learning</h3><p>LangChain, OpenAI API (GPT-4o, embeddings), FAISS, RAG, LLM evaluation, Scikit-learn, PyTorch, XGBoost, cross-validation, Monte Carlo simulation</p></div>
+        <div><h3>Data</h3><p>pandas, NumPy, SciPy, Matplotlib, Seaborn, PySpark, Spark SQL, SQLite, MySQL, Tableau, ViennaRNA</p></div>
+        <div><h3>Tools</h3><p>Git and GitHub, Linux, Google Cloud (Dataproc), Streamlit, Maven, JUnit, Apache Tomcat, Jupyter, VS Code</p></div>
+        <div><h3>Spatial and statistics</h3><p>OLS regression, Moran's I, LISA clustering, probability and statistics</p></div>
+        <div><h3>Spoken languages</h3><p>English, Cantonese, Mandarin, elementary French</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="band" id="contact">
+  <div class="wrap">
+    <h2>Let's talk</h2>
+    <p>I'm looking for summer 2027 internships in data science, machine learning and AI engineering. The quickest way to reach me is email.</p>
+    <div class="links">
+      <a class="btn main" href="mailto:kristyccc0311@icloud.com">kristyccc0311@icloud.com</a>
+      <a class="btn" href="https://linkedin.com/in/kristy-chan311">LinkedIn</a>
+      <a class="btn" href="https://github.com/rsykit">GitHub</a>
+    </div>
+    <p class="fine">© 2026 Kristy Chan · San Jose, CA</p>
+  </div>
+</footer>
+
+<script>
+{
+  const G = 'https://github.com/rsykit/';
+  const P = [
+    {id:'rag', name:'LLM-RAG Business Analytics Assistant', what:'Ask business questions in plain English over orders and reviews', tag:'llm', label:'LLM & AI', when:'Nov 2026 – present', live:true,
+     stack:['Python','SQLite','LangChain','OpenAI API','FAISS','Streamlit','Tableau'],
+     sub:'Personal project · Olist Brazilian e-commerce dataset',
+     pts:['Built an analytics assistant over 99K e-commerce orders and 41K customer reviews. A query router (one LLM classification call) sends each question to text-to-SQL, RAG over the reviews, or both.',
+          'Semantic retrieval with LangChain, OpenAI embeddings and FAISS, using MMR and metadata filters, so every answer cites the reviews or the SQL it came from. Text-to-SQL runs read-only queries and shows the SQL so users can check it.',
+          'Designed an evaluation of about 30 labeled questions, including deliberately unanswerable ones, measuring router accuracy, SQL accuracy, precision@k, faithfulness and correct refusals.',
+          'KPI views exported to a Tableau dashboard: revenue, orders, on-time delivery, category review scores and late-delivery rate by state.'],
+     key:[['99K','orders'],['41K','reviews'],['~30','eval questions']]},
+    {id:'bioquest', name:'BioQuest', what:'Upload a bioinformatics paper, get an interactive visual lab', tag:'llm', label:'LLM & AI', when:'Apr 2026', repo:'bioinformaticshackathonSJSU',
+     stack:['JavaScript','HTML/CSS','OpenAI GPT-4o','Canvas API'],
+     sub:'SJSU Bioinformatics Hackathon · Track 1',
+     pts:['A learning tool that turns any bioinformatics paper into an interactive lesson: generated pathway map, charts of the key quantitative findings, and a glossary of key concepts.',
+          'Includes an AI tutor chat about the paper and a visual quiz with sequence, table and diagram challenges.',
+          'Built as one dependency-free HTML file with an animated DNA double helix and charts drawn on the Canvas API.'],
+     key:[['1 file','no dependencies'],['GPT-4o','content and tutor chat']]},
+    {id:'wearable', name:'Wearable AI Activity Classification', what:'Which activities can a wrist sensor tell apart?', tag:'ml', label:'Machine learning', when:'Aug 2026 – present', live:true,
+     stack:['Python','pandas','NumPy','matplotlib'],
+     sub:'CS 171 · 5-person team',
+     pts:['Built an all-subject validation suite (interpolation masking tests, median-filter tuning, window-size bootstrap) for the team’s activity-classification pipeline on MMASH data.',
+          'Analyzed tri-axial ActiGraph and heart-rate signals to find which activities are separable, shaping the team’s choice of temporal, posture and heart-rate features.',
+          'Caught a time-axis plotting bug and label-quality issues before modeling, and recommended subject-wise splits to prevent train/test leakage.'],
+     key:[['5','teammates'],['MMASH','dataset']]},
+    {id:'homescope', name:'HomeScope', what:'House price prediction, and where it is less accurate', tag:'ml', label:'Machine learning', when:'Fall 2026', live:true, repo:'cs133-homescope',
+     stack:['Python','Regression','Random forest','Gradient boosting'],
+     sub:'CS 133 · 2-person team · in progress',
+     pts:['Joins King County house sales (2014–15) with Census ZIP code data, the Washington housing price index and nearby high school graduation rates.',
+          'Plan: compare linear regression, random forest and gradient boosting, test differences with ANOVA and Welch’s t-test, and compare prediction errors across neighborhood income groups.',
+          'Planned interface: a price estimator, a map of prices and school data, and charts of feature importance and model error.'],
+     key:[['4','public datasets'],['3','models to compare']]},
+    {id:'hotel', name:'Hotel Management System', what:'Java console app for rooms, reservations and payments', tag:'web', label:'Software', when:'Fall 2026', repo:'HotelManagement-CS151-Fall2026',
+     stack:['Java 17','OOP','JUnit','Maven','UML'],
+     sub:'CS 151 Object-Oriented Design · 4-person team',
+     pts:['A Java 17 application for one hotel: guest accounts, room search by date and party size, reservations, check-in and checkout, housekeeping, service orders and simulated payments, with role-based access for guests, employees and managers.',
+          'Owned employee and room operations, reservations, validated user input and capacity handling (Employee, Room, Reservation, InputHelper, CapacityExceededException).',
+          'Wrote the staff, room and input test suites.'],
+     key:[['4','teammates'],['7','files owned, incl. 2 test suites']]},
+    {id:'f1', name:'F1 Championship Prediction Model', what:'How much of winning is consistency, and how much is luck?', tag:'ml', label:'Machine learning', when:'Mar 2026', repo:'f1_2026_prediction_model',
+     stack:['Python','XGBoost','FastF1','Monte Carlo'],
+     sub:'Personal project',
+     pts:['Built an end-to-end pipeline on 2022–2024 Formula 1 race and qualifying data from the FastF1 API, engineering 19 features including rolling driver form, qualifying pace, DNF rates, teammate gaps and constructor strength.',
+          'Trained an XGBoost regressor with GroupKFold cross-validation grouped by season to prevent leakage. Qualifying position, rolling points and constructor strength were the strongest features.',
+          'Simulated 500 full 2026 seasons with Monte Carlo to get a probability range for each driver’s championship result.'],
+     key:[['3.59 ± 0.19','MAE, finishing positions'],['19','features'],['500','simulated seasons']]},
+    {id:'mimic', name:'MIMIC-IV Bladder Cancer Early-Warning Analysis', what:'Do symptoms show up in hospital records before diagnosis?', tag:'data', label:'Data engineering', when:'Feb – May 2026',
+     stack:['PySpark','Spark SQL','Bash','GCP Dataproc'],
+     sub:'CS 131 Processing Big Data · 5-person team · sprint project manager',
+     pts:['Built a distributed pipeline over MIMIC-IV hospital records, finding that 257 of 1,143 bladder cancer patients had a related symptom visit before diagnosis, often 6+ months earlier.',
+          'Scoped data-cleaning fixes for plausible-but-wrong counts: ICD-9/ICD-10 double counting, grep false positives and broken quoted CSV fields.',
+          'Built the shared PySpark notebook scaffold and cohort summary charts for a non-technical audience on Google Cloud Dataproc.'],
+     key:[['257 / 1,143','patients with an earlier symptom visit'],['6+ mo','typical lead time']]},
+    {id:'ev', name:'EV Charging Infrastructure Gap Analysis', what:'Where are communities underserved by public chargers?', tag:'data', label:'Spatial analysis', when:'USCLAP',
+     stack:['Python','OLS regression','Moran’s I','LISA'],
+     sub:'Paper submitted to the USCLAP statistics competition',
+     pts:['Combined NREL Alternative Fuels Data Center station data with ACS 5-year census estimates to model charging access.',
+          'Used OLS regression with 5-fold cross-validation, and Moran’s I with LISA clustering to find spatial clusters of over- and under-served areas.'],
+     key:[['NREL + ACS','data sources'],['5-fold','cross-validation']]},
+    {id:'gym', name:'Gym Management System', what:'Web app for members, trainers and admins', tag:'web', label:'Software', when:'Jun – Aug 2026', repo:'gym_management',
+     stack:['Java','JSP','MySQL','Tomcat','HTML/CSS/JS'],
+     sub:'CS 157A Databases · 3-person team',
+     pts:['A browser-based system that replaces a gym’s spreadsheets: members, employees, fitness classes, schedules, waitlists and change requests, with role-based login.',
+          'Relational MySQL schema behind JSP pages served on Apache Tomcat.'],
+     key:[['3','teammates'],['MySQL','relational design']]},
+    {id:'centaline', name:'Centaline Commercial Recruitment Site', what:'Bilingual hiring page for a Hong Kong property agency', tag:'web', label:'Web', when:'Mar 2026', repo:'nowHiring',
+     stack:['HTML','CSS','GitHub Pages'],
+     sub:'Freelance work · Centaline Commercial, Hong Kong',
+     pts:['Designed and built a recruitment website in English and Chinese, matching the brand’s red and white identity, with contact routed through WhatsApp.',
+          'Made the matching Facebook and LinkedIn recruitment posts.'],
+     key:[['2','languages'],['Live','deployed on GitHub Pages']]},
+    {id:'riboswitch', name:'Riboswitch RNA Structural Analysis', what:'Research toward virus detection in recycled water', tag:'research', label:'Research', when:'Oct 2024 – present', live:true,
+     stack:['Python','PyTorch','ViennaRNA'], link:true},
+    {id:'hedgehog', name:'LLM Evaluation, Project Hedgehog', what:'Rubric-based review of model reasoning', tag:'llm', label:'LLM & AI', when:'Jun 2026 – present', live:true,
+     stack:['LLM evaluation','Error analysis'], link:true}
+  ];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const rowsEl = document.getElementById('rows');
+  const cardsEl = document.getElementById('cards');
+
+  cardsEl.innerHTML = P.filter(p => !p.link).map(p => `
+    <article class="card" id="p-${p.id}" data-t="${p.tag}">
+      <header><h3>${esc(p.name)}</h3><span class="meta">${esc(p.when)}</span></header>
+      <p class="sub">${esc(p.sub)}</p>
+      <ul>${p.pts.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+      <div class="pills">${p.stack.map(s => `<span>${esc(s)}</span>`).join('')}</div>
+      <div class="key">${p.key.map(k => `<div><b>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join('')}${p.repo ? `<div><a href="${G}${esc(p.repo)}">View code</a><span>GitHub</span></div>` : ''}</div>
+    </article>`).join('');
+
+  const draw = f => {
+    const list = P.filter(p => f === 'all' || p.tag === f);
+    rowsEl.innerHTML = list.length ? list.map((p, i) => `
+      <a class="row" href="#p-${p.id}">
+        <span class="pos">${i + 1}</span>
+        <span><span class="name">${esc(p.name)}</span><span class="what">${esc(p.what)}</span></span>
+        <span class="stack">${p.stack.map(esc).join(' · ')}</span>
+        <span class="when"><span class="tag t-${p.tag}">${esc(p.label)}</span>${p.live ? '<span class="live">Now</span>' : ''}${esc(p.when)}</span>
+      </a>`).join('') : '<div class="empty">No projects in this category yet.</div>';
+    document.querySelectorAll('#cards .card').forEach(c => c.classList.toggle('hide', f !== 'all' && c.dataset.t !== f));
+  };
+
+  const chips = document.querySelectorAll('.chip');
+  chips.forEach(b => b.addEventListener('click', () => {
+    chips.forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    draw(b.dataset.f);
+    try { sessionStorage.setItem('kc-filter', b.dataset.f); } catch (e) {}
+  }));
+
+  let start = 'all';
+  try { start = sessionStorage.getItem('kc-filter') || 'all'; } catch (e) {}
+  const startChip = document.querySelector(`.chip[data-f="${start}"]`) || chips[0];
+  chips.forEach(x => x.setAttribute('aria-pressed', x === startChip ? 'true' : 'false'));
+  draw(startChip.dataset.f);
+}
+</script>
+</body>
+</html>
